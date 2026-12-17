@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.2.0",
+  "id": "quantum.fundamentals.entanglement",
+  "title": "Entanglement",
+  "domain": "quantum",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "quantum.fundamentals.qubits",
+    "quantum.fundamentals.measurement"
+  ],
+  "learning_objectives": [
+    "Distinguish separable product states from non-factorizable entangled pure states in the two-qubit tensor-product space C^2 (x) C^2 using the algebraic determinant criterion.",
+    "Compute joint probabilities, single-qubit marginal distributions, and reduced density matrices via partial trace for product states and the four canonical Bell states.",
+    "Prove mathematically why quantum entanglement satisfies the no-signalling principle and cannot transmit controllable information faster than light.",
+    "Explain conceptually how Bell inequalities (CHSH) and loophole-free experimental Bell tests separate quantum correlations from classical local hidden-variable models."
+  ],
+  "assumptions": [
+    "Idealized bipartite pure two-qubit systems in C^2 (x) C^2 = C^4 under big-endian computational basis ordering (|00>, |01>, |10>, |11>).",
+    "Separability determinant test (c_00 c_11 - c_01 c_10 = 0) applies specifically to pure two-qubit states; mixed-state entanglement requires more general criteria.",
+    "CHSH computations illustrate theoretical quantum-mechanical predictions for ideal Bell states and do not constitute new experimental data."
+  ],
+  "equations": [
+    {
+      "latex": "|\\Phi^{\\pm}\\rangle = \\frac{1}{\\sqrt{2}}(|00\\rangle \\pm |11\\rangle), \\qquad |\\Psi^{\\pm}\\rangle = \\frac{1}{\\sqrt{2}}(|01\\rangle \\pm |10\\rangle)",
+      "symbols": [
+        {
+          "symbol": "|\\Phi^{\\pm}\\rangle, |\\Psi^{\\pm}\\rangle",
+          "meaning": "Four orthonormal maximally entangled two-qubit Bell states",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "|00\\rangle, |01\\rangle, |10\\rangle, |11\\rangle",
+          "meaning": "Two-qubit computational basis states in big-endian ordering",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "D(\\psi) = c_{00} c_{11} - c_{01} c_{10}, \\qquad C(\\psi) = 2|c_{00} c_{11} - c_{01} c_{10}|",
+      "symbols": [
+        {
+          "symbol": "c_{00}, c_{01}, c_{10}, c_{11}",
+          "meaning": "Normalized complex amplitudes of pure two-qubit state |psi>",
+          "unit": "dimensionless (probability amplitude)"
+        },
+        {
+          "symbol": "D(\\psi)",
+          "meaning": "Separability determinant (vanishes if and only if |psi> is a product state)",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "C(\\psi)",
+          "meaning": "Pure two-qubit concurrence in [0, 1] (0 for separable, 1 for maximally entangled)",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "\\rho_A = \\mathrm{Tr}_B(|\\psi\\rangle\\langle\\psi|), \\qquad \\rho_B = \\mathrm{Tr}_A(|\\psi\\rangle\\langle\\psi|) = \\mathrm{Tr}_A\\!\\left((U_A \\otimes I)|\\psi\\rangle\\langle\\psi|(U_A^{\\dagger} \\otimes I)\\right)",
+      "symbols": [
+        {
+          "symbol": "\\rho_A, \\rho_B",
+          "meaning": "2x2 reduced density matrices of subsystems A and B",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\mathrm{Tr}_A, \\mathrm{Tr}_B",
+          "meaning": "Partial trace operations over subsystems A and B",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "U_A",
+          "meaning": "Arbitrary local unitary operator acting solely on subsystem A",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "|S| = \\left|E(a_0, b_0) + E(a_0, b_1) + E(a_1, b_0) - E(a_1, b_1)\\right| \\le 2 \\; (\\text{local realism}), \\qquad |S|_{\\text{QM,max}} = 2\\sqrt{2}",
+      "symbols": [
+        {
+          "symbol": "S",
+          "meaning": "Clauser-Horne-Shimony-Holt (CHSH) correlation parameter",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "E(a_i, b_j)",
+          "meaning": "Expectation value of product of +/-1 measurement outcomes for settings a_i and b_j",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "2\\sqrt{2}",
+          "meaning": "Tsirelson upper bound for quantum correlations in the CHSH inequality",
+          "unit": "dimensionless"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "nielsen_chuang_2010",
+    "griffiths_schroeter_2018",
+    "preskill_ph219",
+    "watrous_ibm_bqi_2025",
+    "einstein_podolsky_rosen_1935",
+    "schrodinger_1935",
+    "bell_1964",
+    "chsh_1969",
+    "freedman_clauser_1972",
+    "cirelson_1980",
+    "ghirardi_rimini_weber_1980",
+    "aspect_dalibard_roger_1982",
+    "hensen_et_al_2015",
+    "giustina_et_al_2015",
+    "nobel_committee_2022"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-generated draft package pending independent human scientific review and formal rights clearance.",
+      "Separability determinant applies only to pure two-qubit states; mixed-state entanglement (e.g., Werner states, PPT criterion) and multipartite entanglement (GHZ/W states) are beyond introductory scope.",
+      "Numerical CHSH demonstrations compute ideal mathematical predictions and do not simulate experimental detection efficiencies or constitute new empirical evidence."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

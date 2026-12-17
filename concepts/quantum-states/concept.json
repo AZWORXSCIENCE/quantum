@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.2.0",
+  "id": "quantum.fundamentals.quantum-states",
+  "title": "Quantum States",
+  "domain": "quantum",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "chemistry.fundamentals.atomic-structure",
+    "math.probability.discrete-intro"
+  ],
+  "learning_objectives": [
+    "Distinguish classical phase-space and probabilistic state descriptions from complex-amplitude quantum state vectors in finite-dimensional Hilbert spaces.",
+    "Perform complex conjugation, inner-product calculations, orthogonality checks, and state normalization using Dirac bra-ket notation.",
+    "Differentiate unobservable global phase factors from physically meaningful relative phases between probability amplitudes.",
+    "Explain the introductory distinction between pure quantum states (state vectors / rays) and mixed states (statistical ensembles or reduced states), and connect discrete quantum states to atomic energy levels."
+  ],
+  "assumptions": [
+    "Idealized isolated finite-dimensional quantum systems modeled on C^2 or C^4 Hilbert spaces.",
+    "Pure states are represented by unit-norm rays |psi> in Hilbert space, with physics inner-product convention conjugate-linear in the bra and linear in the ket.",
+    "Non-relativistic, noise-free setting without decoherence, thermal baths, or continuous-variable unbounded operators.",
+    "Complex numbers, column vectors, and inner products are introduced locally without requiring external linear-algebra prerequisite IDs."
+  ],
+  "equations": [
+    {
+      "latex": "|\\psi\\rangle = \\sum_{k=0}^{d-1} c_k |k\\rangle, \\quad c_k \\in \\mathbb{C}",
+      "symbols": [
+        {
+          "symbol": "|\\psi\\rangle",
+          "meaning": "Pure quantum state vector (ket) in a d-dimensional Hilbert space",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "c_k",
+          "meaning": "Complex probability amplitude associated with basis state |k>",
+          "unit": "dimensionless (probability amplitude)"
+        },
+        {
+          "symbol": "|k\\rangle",
+          "meaning": "k-th orthonormal computational basis ket",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "d",
+          "meaning": "Hilbert space dimension (d = 2 or d = 4 in this package)",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "\\langle \\phi | \\psi \\rangle = \\sum_{k=0}^{d-1} \\phi_k^* \\psi_k",
+      "symbols": [
+        {
+          "symbol": "\\langle \\phi | \\psi \\rangle",
+          "meaning": "Dirac inner product between bra <phi| and ket |psi>",
+          "unit": "dimensionless (probability amplitude)"
+        },
+        {
+          "symbol": "\\phi_k^*",
+          "meaning": "Complex conjugate of the k-th component of |phi>",
+          "unit": "dimensionless (probability amplitude)"
+        },
+        {
+          "symbol": "\\psi_k",
+          "meaning": "k-th complex component of |psi>",
+          "unit": "dimensionless (probability amplitude)"
+        }
+      ]
+    },
+    {
+      "latex": "\\langle \\psi | \\psi \\rangle = \\sum_{k=0}^{d-1} |c_k|^2 = 1",
+      "symbols": [
+        {
+          "symbol": "\\langle \\psi | \\psi \\rangle",
+          "meaning": "Squared Euclidean norm of a normalized pure state vector",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "|c_k|^2",
+          "meaning": "Squared modulus of amplitude c_k, representing basis outcome probability",
+          "unit": "dimensionless (probability)"
+        }
+      ]
+    },
+    {
+      "latex": "|\\psi'\\rangle = e^{i\\gamma}|\\psi\\rangle \\implies |\\langle \\phi | \\psi' \\rangle|^2 = |\\langle \\phi | \\psi \\rangle|^2",
+      "symbols": [
+        {
+          "symbol": "\\gamma",
+          "meaning": "Real global phase angle",
+          "unit": "rad"
+        },
+        {
+          "symbol": "e^{i\\gamma}",
+          "meaning": "Unit-modulus global phase factor",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "|\\langle \\phi | \\psi \\rangle|^2",
+          "meaning": "Transition or detection probability invariant under global phase",
+          "unit": "dimensionless (probability)"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "griffiths_schroeter_2018",
+    "nielsen_chuang_2010",
+    "shankar_1994",
+    "preskill_ph219",
+    "mit_ocw_804_2016",
+    "watrous_ibm_bqi_2025",
+    "dirac_1939",
+    "born_1926",
+    "gerlach_stern_1922"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-generated draft package pending independent human scientific review and formal rights clearance.",
+      "Restricted to finite-dimensional pure-state educational models (dimensions 2 and 4); infinite-dimensional wave mechanics and full density-operator dynamics are out of scope.",
+      "Numerical examples use IEEE 754 binary64 floating-point arithmetic with documented tolerances rather than arbitrary-precision symbolic computation."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

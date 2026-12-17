@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.2.0",
+  "id": "quantum.fundamentals.superposition",
+  "title": "Superposition",
+  "domain": "quantum",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "quantum.fundamentals.quantum-states",
+    "math.geometry.vectors-2d"
+  ],
+  "learning_objectives": [
+    "Formulate quantum superposition as a normalized complex linear combination of valid state vectors within a Hilbert space.",
+    "Derive normalization conditions for linear combinations of both orthogonal and nonorthogonal quantum states.",
+    "Demonstrate how relative complex phase produces constructive and destructive interference in basis-dependent outcome probabilities.",
+    "Distinguish coherent quantum superposition from classical probabilistic uncertainty and refute misconceptions about simultaneous classical states or unlimited information storage."
+  ],
+  "assumptions": [
+    "Idealized pure-state Hilbert space dynamics with perfect phase coherence and zero environmental decoherence.",
+    "Finite-dimensional educational illustrations restricted primarily to one-qubit (C^2) and small two-qubit (C^4) vectors.",
+    "Standard orthonormal computational basis {|0>, |1>} and Hadamard/X-basis {|+>, |->}."
+  ],
+  "equations": [
+    {
+      "latex": "|\\psi\\rangle = c_1 |\\psi_1\\rangle + c_2 |\\psi_2\\rangle",
+      "symbols": [
+        {
+          "symbol": "|\\psi\\rangle",
+          "meaning": "Superposed quantum state vector",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "c_1, c_2",
+          "meaning": "Complex superposition coefficients (probability amplitudes when basis states are orthonormal)",
+          "unit": "dimensionless (probability amplitude)"
+        },
+        {
+          "symbol": "|\\psi_1\\rangle, |\\psi_2\\rangle",
+          "meaning": "Component quantum state vectors",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "\\|c_1|\\psi_1\\rangle + c_2|\\psi_2\\rangle\\|^2 = |c_1|^2\\|\\psi_1\\|^2 + |c_2|^2\\|\\psi_2\\|^2 + 2\\,\\mathrm{Re}\\!\\left(c_1^* c_2 \\langle \\psi_1 | \\psi_2 \\rangle\\right)",
+      "symbols": [
+        {
+          "symbol": "\\|\\cdot\\|^2",
+          "meaning": "Squared Euclidean norm in Hilbert space",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\langle \\psi_1 | \\psi_2 \\rangle",
+          "meaning": "Inner product between component states (vanishes if orthogonal)",
+          "unit": "dimensionless (probability amplitude)"
+        },
+        {
+          "symbol": "2\\,\\mathrm{Re}(c_1^* c_2 \\langle \\psi_1|\\psi_2\\rangle)",
+          "meaning": "Cross-term representing constructive or destructive amplitude interference",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "P(+) = |\\langle + | \\psi \\rangle|^2 = \\frac{1}{2}|\\alpha + \\beta|^2 = \\frac{1}{2}(|\\alpha|^2 + |\\beta|^2) + \\mathrm{Re}(\\alpha^*\\beta)",
+      "symbols": [
+        {
+          "symbol": "P(+)",
+          "meaning": "Probability of measuring state |+> in the X-basis",
+          "unit": "dimensionless (probability)"
+        },
+        {
+          "symbol": "\\alpha, \\beta",
+          "meaning": "Computational-basis complex amplitudes of |psi> = alpha|0> + beta|1>",
+          "unit": "dimensionless (probability amplitude)"
+        },
+        {
+          "symbol": "\\mathrm{Re}(\\alpha^*\\beta)",
+          "meaning": "Phase-dependent quantum interference contribution absent from classical mixtures",
+          "unit": "dimensionless (probability)"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "griffiths_schroeter_2018",
+    "nielsen_chuang_2010",
+    "shankar_1994",
+    "preskill_ph219",
+    "mit_ocw_804_2016",
+    "watrous_ibm_bqi_2025",
+    "tonomura_et_al_1989",
+    "holevo_1973"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-generated draft package pending independent human scientific review and formal rights clearance.",
+      "Assumes ideal coherent pure states; real physical systems lose relative phase coherence via decoherence and environmental coupling.",
+      "Does not address continuous-variable wave-packet dispersion or macroscopic superposition experiments beyond introductory context."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}
