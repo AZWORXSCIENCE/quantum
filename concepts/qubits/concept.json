@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.2.0",
+  "id": "quantum.fundamentals.qubits",
+  "title": "Qubits",
+  "domain": "quantum",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "quantum.fundamentals.measurement"
+  ],
+  "learning_objectives": [
+    "Represent an arbitrary pure single-qubit state in C^2 using computational-basis complex amplitudes and canonical Bloch-sphere angles (theta, phi).",
+    "Derive and compute Bloch vector components (r_x, r_y, r_z) as expectation values of the Pauli operators X, Y, and Z while recognizing the Bloch sphere as an abstract state-space geometry rather than a physical particle trajectory.",
+    "Construct two-qubit composite state vectors in C^4 using locally introduced tensor products under explicit big-endian computational basis ordering (|00>, |01>, |10>, |11>).",
+    "Explain why a single qubit cannot transmit more than one classical bit of accessible information without prior entanglement (Holevo bound) and distinguish ideal mathematical qubits from noisy physical qubits."
+  ],
+  "assumptions": [
+    "Idealized pure two-level quantum systems (C^2) and two-qubit tensor-product spaces (C^2 (x) C^2 = C^4).",
+    "Canonical Bloch parameterization uses theta in [0, pi], phi in [0, 2*pi), with global phase fixed so the |0> amplitude is real and non-negative.",
+    "Big-endian two-qubit ordering places qubit A as the most-significant (left) bit and qubit B as the least-significant (right) bit.",
+    "Tensor products are introduced locally without adding unauthorized prerequisite concept IDs."
+  ],
+  "equations": [
+    {
+      "latex": "|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle = \\cos\\!\\left(\\frac{\\theta}{2}\\right)|0\\rangle + e^{i\\phi}\\sin\\!\\left(\\frac{\\theta}{2}\\right)|1\\rangle",
+      "symbols": [
+        {
+          "symbol": "\\alpha, \\beta",
+          "meaning": "Complex probability amplitudes with |alpha|^2 + |beta|^2 = 1",
+          "unit": "dimensionless (probability amplitude)"
+        },
+        {
+          "symbol": "\\theta",
+          "meaning": "Bloch-sphere polar angle in [0, pi]",
+          "unit": "rad"
+        },
+        {
+          "symbol": "\\phi",
+          "meaning": "Bloch-sphere azimuthal relative-phase angle in [0, 2*pi)",
+          "unit": "rad"
+        }
+      ]
+    },
+    {
+      "latex": "\\vec{r} = (r_x, r_y, r_z) = \\left(2\\,\\mathrm{Re}(\\alpha^*\\beta),\\; 2\\,\\mathrm{Im}(\\alpha^*\\beta),\\; |\\alpha|^2 - |\\beta|^2\\right) = (\\langle X \\rangle, \\langle Y \\rangle, \\langle Z \\rangle)",
+      "symbols": [
+        {
+          "symbol": "\\vec{r}",
+          "meaning": "Unit Bloch vector representing a pure single-qubit state (||r|| = 1)",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "r_x, r_y, r_z",
+          "meaning": "Cartesian coordinates of the Bloch vector",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\langle X \\rangle, \\langle Y \\rangle, \\langle Z \\rangle",
+          "meaning": "Expectation values of the Pauli operators X, Y, and Z",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "|\\psi_A\\rangle \\otimes |\\psi_B\\rangle = \\begin{pmatrix} a_0 b_0 \\\\ a_0 b_1 \\\\ a_1 b_0 \\\\ a_1 b_1 \\end{pmatrix} = a_0 b_0|00\\rangle + a_0 b_1|01\\rangle + a_1 b_0|10\\rangle + a_1 b_1|11\\rangle",
+      "symbols": [
+        {
+          "symbol": "|\\psi_A\\rangle, |\\psi_B\\rangle",
+          "meaning": "Single-qubit pure states of subsystems A and B",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "a_0, a_1, b_0, b_1",
+          "meaning": "Computational-basis amplitudes of qubits A and B",
+          "unit": "dimensionless (probability amplitude)"
+        },
+        {
+          "symbol": "|00\\rangle, |01\\rangle, |10\\rangle, |11\\rangle",
+          "meaning": "Two-qubit computational basis states in big-endian ordering",
+          "unit": "dimensionless"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "nielsen_chuang_2010",
+    "preskill_ph219",
+    "watrous_ibm_bqi_2025",
+    "griffiths_schroeter_2018",
+    "schumacher_1995",
+    "bloch_1946",
+    "holevo_1973",
+    "wootters_zurek_1982"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-generated draft package pending independent human scientific review and formal rights clearance.",
+      "Pure-state Bloch sphere covers only the unit surface ||r|| = 1; interior mixed states (||r|| < 1) and hardware decoherence channels (T1, T2) are introduced conceptually only.",
+      "Azimuthal angle phi is mathematically degenerate at the poles |0> (theta = 0) and |1> (theta = pi)."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "concept_id": "quantum.fundamentals.quantum-gates",
+  "version": "0.1.0",
+  "execution_status": "PROTOTYPE_VERIFIED_PASS (13/13); FINAL_PACKAGED_FILE_EXECUTION_NOT_RUN",
+  "tolerance_policy": {
+    "default_abs_tol": 1e-12,
+    "default_rel_tol": 1e-12,
+    "notes": "IEEE 754 binary64 matrix/vector elementwise math.isclose comparisons."
+  },
+  "cases": [
+    {
+      "id": "QG_N01",
+      "category": "normal",
+      "function": "apply_gate",
+      "input": {
+        "gate_matrix": [
+          [{"real": 0.0, "imag": 0.0}, {"real": 1.0, "imag": 0.0}],
+          [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}]
+        ],
+        "state": [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}]
+      },
+      "expected": [{"real": 0.0, "imag": 0.0}, {"real": 1.0, "imag": 0.0}],
+      "analytical_reference": "Pauli-X bit-flip gate maps |0> to |1>.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QG_N02",
+      "category": "normal",
+      "function": "apply_gate",
+      "input": {
+        "gate_matrix": [
+          [{"real": 0.7071067811865475, "imag": 0.0}, {"real": 0.7071067811865475, "imag": 0.0}],
+          [{"real": 0.7071067811865475, "imag": 0.0}, {"real": -0.7071067811865475, "imag": 0.0}]
+        ],
+        "state": [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}]
+      },
+      "expected": [
+        {"real": 0.7071067811865475, "imag": 0.0},
+        {"real": 0.7071067811865475, "imag": 0.0}
+      ],
+      "analytical_reference": "H|0> = |+> = (|0> + |1>)/sqrt(2).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QG_N03",
+      "category": "invariant",
+      "function": "compose_gates",
+      "input": {
+        "gate_sequence": [
+          [
+            [{"real": 0.7071067811865475, "imag": 0.0}, {"real": 0.7071067811865475, "imag": 0.0}],
+            [{"real": 0.7071067811865475, "imag": 0.0}, {"real": -0.7071067811865475, "imag": 0.0}]
+          ],
+          [
+            [{"real": 0.7071067811865475, "imag": 0.0}, {"real": 0.7071067811865475, "imag": 0.0}],
+            [{"real": 0.7071067811865475, "imag": 0.0}, {"real": -0.7071067811865475, "imag": 0.0}]
+          ]
+        ]
+      },
+      "expected": [
+        [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}],
+        [{"real": 0.0, "imag": 0.0}, {"real": 1.0, "imag": 0.0}]
+      ],
+      "analytical_reference": "Hadamard gate is self-inverse: H^2 = I.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QG_N04",
+      "category": "invariant",
+      "function": "compose_gates",
+      "input": {
+        "gate_sequence": [
+          [
+            [{"real": 0.7071067811865475, "imag": 0.0}, {"real": 0.7071067811865475, "imag": 0.0}],
+            [{"real": 0.7071067811865475, "imag": 0.0}, {"real": -0.7071067811865475, "imag": 0.0}]
+          ],
+          [
+            [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}],
+            [{"real": 0.0, "imag": 0.0}, {"real": -1.0, "imag": 0.0}]
+          ],
+          [
+            [{"real": 0.7071067811865475, "imag": 0.0}, {"real": 0.7071067811865475, "imag": 0.0}],
+            [{"real": 0.7071067811865475, "imag": 0.0}, {"real": -0.7071067811865475, "imag": 0.0}]
+          ]
+        ]
+      },
+      "expected": [
+        [{"real": 0.0, "imag": 0.0}, {"real": 1.0, "imag": 0.0}],
+        [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}]
+      ],
+      "analytical_reference": "Basis conjugation identity: H Z H = X.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QG_N05",
+      "category": "complex",
+      "function": "matrix_multiply",
+      "input": {
+        "mat_a": [
+          [{"real": 0.0, "imag": 0.0}, {"real": 1.0, "imag": 0.0}],
+          [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}]
+        ],
+        "mat_b": [
+          [{"real": 0.0, "imag": 0.0}, {"real": 0.0, "imag": -1.0}],
+          [{"real": 0.0, "imag": 1.0}, {"real": 0.0, "imag": 0.0}]
+        ]
+      },
+      "expected": [
+        [{"real": 0.0, "imag": 1.0}, {"real": 0.0, "imag": 0.0}],
+        [{"real": 0.0, "imag": 0.0}, {"real": 0.0, "imag": -1.0}]
+      ],
+      "analytical_reference": "Pauli multiplication identity: X Y = i Z = diag(i, -i).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QG_N06",
+      "category": "complex",
+      "function": "compose_gates",
+      "input": {
+        "gate_sequence": [
+          [
+            [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}],
+            [{"real": 0.0, "imag": 0.0}, {"real": 0.0, "imag": 1.0}]
+          ],
+          [
+            [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}],
+            [{"real": 0.0, "imag": 0.0}, {"real": 0.0, "imag": 1.0}]
+          ]
+        ]
+      },
+      "expected": [
+        [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}],
+        [{"real": 0.0, "imag": 0.0}, {"real": -1.0, "imag": 0.0}]
+      ],
+      "analytical_reference": "Phase gate S = diag(1, i) satisfies S^2 = diag(1, -1) = Z.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QG_N07",
+      "category": "invariant",
+      "function": "verify_norm_preservation",
+      "input": {
+        "gate_matrix": [
+          [{"real": 0.7071067811865475, "imag": 0.0}, {"real": 0.7071067811865475, "imag": 0.0}],
+          [{"real": 0.7071067811865475, "imag": 0.0}, {"real": -0.7071067811865475, "imag": 0.0}]
+        ],
+        "state": [{"real": 0.6, "imag": 0.0}, {"real": 0.0, "imag": 0.8}]
+      },
+      "expected": {
+        "input_norm": 1.0,
+        "output_norm": 1.0,
+        "norm_difference": 0.0,
+        "preserved": true
+      },
+      "analytical_reference": "Unitary operators strictly preserve Euclidean norm: ||H|psi>|| = ||psi|| = 1.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QG_N08",
+      "category": "normal",
+      "function": "compose_gates",
+      "input": {
+        "gate_sequence": [
+          [
+            [{"real": 0.0, "imag": 0.0}, {"real": 1.0, "imag": 0.0}],
+            [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}]
+          ],
+          [
+            [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}],
+            [{"real": 0.0, "imag": 0.0}, {"real": -1.0, "imag": 0.0}]
+          ]
+        ]
+      },
+      "expected": [
+        [{"real": 0.0, "imag": 0.0}, {"real": 1.0, "imag": 0.0}],
+        [{"real": -1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}]
+      ],
+      "analytical_reference": "Circuit order [X, Z] applies X first then Z, returning Z X = [[0, 1], [-1, 0]].",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QG_N09",
+      "category": "normal",
+      "function": "create_bell_state_via_gates",
+      "input": {"input_bits": "00"},
+      "expected": [
+        {"real": 0.7071067811865475, "imag": 0.0},
+        {"real": 0.0, "imag": 0.0},
+        {"real": 0.0, "imag": 0.0},
+        {"real": 0.7071067811865475, "imag": 0.0}
+      ],
+      "analytical_reference": "CNOT_{A->B}(H (x) I)|00> = (|00> + |11>)/sqrt(2) = |Phi+>.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QG_B01",
+      "category": "boundary",
+      "function": "apply_gate",
+      "input": {
+        "gate_matrix": [
+          [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}],
+          [{"real": 0.0, "imag": 0.0}, {"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}],
+          [{"real": 0.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}, {"real": 1.0, "imag": 0.0}],
+          [{"real": 0.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}, {"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}]
+        ],
+        "state": [
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 1.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0}
+        ]
+      },
+      "expected": [
+        {"real": 0.0, "imag": 0.0},
+        {"real": 0.0, "imag": 0.0},
+        {"real": 0.0, "imag": 0.0},
+        {"real": 1.0, "imag": 0.0}
+      ],
+      "analytical_reference": "CNOT with control=1 flips target bit: CNOT|10> = |11>.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QG_I01",
+      "category": "invalid",
+      "function": "apply_gate",
+      "input": {
+        "gate_matrix": [
+          [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}],
+          [{"real": 0.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}]
+        ],
+        "state": [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}]
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Irreversible projector |0><0| is non-unitary and rejected as a quantum gate.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QG_I02",
+      "category": "invalid",
+      "function": "get_standard_gate",
+      "input": {"name": "P"},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Parameterized phase gate P(phi) requires explicit angle phi.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QG_I03",
+      "category": "invalid",
+      "function": "apply_gate",
+      "input": {
+        "gate_matrix": [
+          [{"real": 0.0, "imag": 0.0}, {"real": 1.0, "imag": 0.0}],
+          [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}]
+        ],
+        "state": [
+          {"real": 1.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0}
+        ]
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Dimension mismatch between 2x2 gate and 4D two-qubit state rejected.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    }
+  ]
+}

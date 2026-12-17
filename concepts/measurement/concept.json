@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.2.0",
+  "id": "quantum.fundamentals.measurement",
+  "title": "Measurement",
+  "domain": "quantum",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "quantum.fundamentals.superposition",
+    "math.probability.discrete-intro"
+  ],
+  "learning_objectives": [
+    "Apply the Born rule and projective measurement postulates to compute outcome probabilities and conditional post-measurement states for finite-dimensional observables.",
+    "Calculate expectation values, variances, and standard deviations of Hermitian observables and verify the Robertson uncertainty inequality.",
+    "Contrast repeatability of ideal projective measurements in the same basis against measurement disturbance across incompatible bases.",
+    "Separate experimentally verified statistical predictions of quantum measurement from unresolved interpretational debates."
+  ],
+  "assumptions": [
+    "Idealized, instantaneous, non-destructive projective (von Neumann) measurements with discrete non-degenerate or finite-dimensional spectra.",
+    "Observables are represented by finite-dimensional Hermitian operators (A^dagger = A) on C^2 or C^4.",
+    "The Born rule and projective state-update rule are stated explicitly as foundational postulates rather than derived from classical probability."
+  ],
+  "equations": [
+    {
+      "latex": "P(a_k) = \\langle \\psi | P_k | \\psi \\rangle = |\\langle a_k | \\psi \\rangle|^2, \\quad \\sum_k P(a_k) = 1",
+      "symbols": [
+        {
+          "symbol": "P(a_k)",
+          "meaning": "Born-rule probability of obtaining eigenvalue outcome a_k",
+          "unit": "dimensionless (probability)"
+        },
+        {
+          "symbol": "P_k",
+          "meaning": "Orthogonal projection operator |a_k><a_k| onto the eigenspace of a_k",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "|a_k\\rangle",
+          "meaning": "Normalized eigenstate corresponding to eigenvalue a_k",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "|\\psi\\rangle",
+          "meaning": "Normalized pre-measurement pure quantum state",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "|\\psi_{\\text{post}}\\rangle = \\frac{P_k |\\psi\\rangle}{\\sqrt{\\langle \\psi | P_k | \\psi \\rangle}}, \\quad P(a_k) > 0",
+      "symbols": [
+        {
+          "symbol": "|\\psi_{\\text{post}}\\rangle",
+          "meaning": "Normalized conditional post-measurement state given outcome a_k",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "P_k |\\psi\\rangle",
+          "meaning": "Unnormalized projected state vector",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\sqrt{\\langle \\psi | P_k | \\psi \\rangle}",
+          "meaning": "Normalization factor equal to sqrt(P(a_k))",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "\\langle A \\rangle = \\langle \\psi | A | \\psi \\rangle, \\quad (\\Delta A)^2 = \\|(A - \\langle A \\rangle I)|\\psi\\rangle\\|^2 = \\langle A^2 \\rangle - \\langle A \\rangle^2",
+      "symbols": [
+        {
+          "symbol": "A",
+          "meaning": "Hermitian linear operator representing a physical observable",
+          "unit": "observable-dependent (dimensionless for Pauli operators)"
+        },
+        {
+          "symbol": "\\langle A \\rangle",
+          "meaning": "Expectation value (statistical mean) of observable A in state |psi>",
+          "unit": "observable-dependent (dimensionless for Pauli operators)"
+        },
+        {
+          "symbol": "\\Delta A",
+          "meaning": "Standard deviation (root-mean-square uncertainty) of observable A",
+          "unit": "observable-dependent (dimensionless for Pauli operators)"
+        }
+      ]
+    },
+    {
+      "latex": "\\Delta A \\,\\Delta B \\ge \\frac{1}{2}\\left|\\langle \\psi | [A, B] | \\psi \\rangle\\right|",
+      "symbols": [
+        {
+          "symbol": "\\Delta A, \\Delta B",
+          "meaning": "Standard deviations of Hermitian observables A and B in state |psi>",
+          "unit": "observable-dependent (dimensionless for Pauli operators)"
+        },
+        {
+          "symbol": "[A, B]",
+          "meaning": "Commutator AB - BA of observables A and B",
+          "unit": "product of units of A and B (dimensionless for Pauli operators)"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "griffiths_schroeter_2018",
+    "nielsen_chuang_2010",
+    "shankar_1994",
+    "preskill_ph219",
+    "mit_ocw_804_2016",
+    "watrous_ibm_bqi_2025",
+    "born_1926",
+    "heisenberg_1927",
+    "robertson_1929",
+    "gerlach_stern_1922",
+    "myrvold_sep_2022"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-generated draft package pending independent human scientific review and formal rights clearance.",
+      "Ideal projective measurement omits generalized measurements (POVMs), finite detector efficiency, readout errors, and destructive photon absorption.",
+      "Interpretational questions surrounding wave-function collapse remain unsettled in physics and are explicitly separated from mathematical predictions."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

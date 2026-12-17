@@ -1,0 +1,285 @@
+{
+  "concept_id": "quantum.fundamentals.entanglement",
+  "version": "0.1.0",
+  "execution_status": "PROTOTYPE_VERIFIED_PASS (13/13); FINAL_PACKAGED_FILE_EXECUTION_NOT_RUN",
+  "tolerance_policy": {
+    "default_abs_tol": 1e-12,
+    "default_rel_tol": 1e-12,
+    "notes": "IEEE 754 binary64 component-wise math.isclose comparisons."
+  },
+  "cases": [
+    {
+      "id": "EN_N01",
+      "category": "normal",
+      "function": "bell_state",
+      "input": {"label": "Phi+"},
+      "expected": [
+        {"real": 0.7071067811865475, "imag": 0.0},
+        {"real": 0.0, "imag": 0.0},
+        {"real": 0.0, "imag": 0.0},
+        {"real": 0.7071067811865475, "imag": 0.0}
+      ],
+      "analytical_reference": "|Phi+> = (|00> + |11>)/sqrt(2).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EN_N02",
+      "category": "normal",
+      "function": "joint_probabilities",
+      "input": {
+        "state_ab": [
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.7071067811865475, "imag": 0.0}
+        ]
+      },
+      "expected": {"00": 0.5, "01": 0.0, "10": 0.0, "11": 0.5},
+      "analytical_reference": "|Phi+> yields 00 or 11 with probability 0.5 each (perfect correlation).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EN_N03",
+      "category": "invariant",
+      "function": "marginal_probabilities",
+      "input": {
+        "state_ab": [
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.7071067811865475, "imag": 0.0}
+        ]
+      },
+      "expected": {
+        "qubit_a": {"0": 0.5, "1": 0.5},
+        "qubit_b": {"0": 0.5, "1": 0.5}
+      },
+      "analytical_reference": "Each individual qubit of |Phi+> exhibits maximally random marginal probabilities (0.5, 0.5).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EN_N04",
+      "category": "invariant",
+      "function": "check_pure_separability",
+      "input": {
+        "state_ab": [
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.7071067811865475, "imag": 0.0}
+        ]
+      },
+      "expected": {
+        "determinant": {"real": 0.5, "imag": 0.0},
+        "concurrence": 1.0,
+        "is_separable": false,
+        "is_entangled": true
+      },
+      "analytical_reference": "D = c00*c11 - c01*c10 = 1/2 != 0; concurrence C = 2|1/2| = 1.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EN_N05",
+      "category": "normal",
+      "function": "check_pure_separability",
+      "input": {
+        "state_ab": [
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0}
+        ]
+      },
+      "expected": {
+        "determinant": {"real": 0.0, "imag": 0.0},
+        "concurrence": 0.0,
+        "is_separable": true,
+        "is_entangled": false
+      },
+      "analytical_reference": "Product state |0> (x) |+> satisfies D = 0, C = 0 (separable).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EN_N06",
+      "category": "invariant",
+      "function": "reduced_density_matrix",
+      "input": {
+        "state_ab": [
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": -0.7071067811865475, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0}
+        ],
+        "subsystem": "A"
+      },
+      "expected": {
+        "subsystem": "A",
+        "matrix": [
+          [{"real": 0.5, "imag": 0.0}, {"real": 0.0, "imag": 0.0}],
+          [{"real": 0.0, "imag": 0.0}, {"real": 0.5, "imag": 0.0}]
+        ],
+        "trace": 1.0,
+        "purity": 0.5,
+        "is_pure_reduced_state": false
+      },
+      "analytical_reference": "Tr_B(|Psi-><Psi-|) = (1/2)I has trace 1 and purity 0.5 (maximally mixed).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EN_N07",
+      "category": "normal",
+      "function": "reduced_density_matrix",
+      "input": {
+        "state_ab": [
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0}
+        ],
+        "subsystem": "B"
+      },
+      "expected": {
+        "subsystem": "B",
+        "matrix": [
+          [{"real": 0.5, "imag": 0.0}, {"real": 0.5, "imag": 0.0}],
+          [{"real": 0.5, "imag": 0.0}, {"real": 0.5, "imag": 0.0}]
+        ],
+        "trace": 1.0,
+        "purity": 1.0,
+        "is_pure_reduced_state": true
+      },
+      "analytical_reference": "For separable |0>(x)|+>, Tr_A yields pure density matrix |+><+| with purity 1.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EN_N08",
+      "category": "invariant",
+      "function": "verify_no_signalling_local_unitary",
+      "input": {
+        "state_ab": [
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.7071067811865475, "imag": 0.0}
+        ],
+        "unitary_a": [
+          [{"real": 0.7071067811865475, "imag": 0.0}, {"real": 0.7071067811865475, "imag": 0.0}],
+          [{"real": 0.7071067811865475, "imag": 0.0}, {"real": -0.7071067811865475, "imag": 0.0}]
+        ]
+      },
+      "expected": {
+        "marginal_b_before": {"0": 0.5, "1": 0.5},
+        "marginal_b_after": {"0": 0.5, "1": 0.5},
+        "max_reduced_state_diff": 0.0,
+        "no_signalling_preserved": true
+      },
+      "analytical_reference": "Applying H (x) I on Alice's side leaves Bob's reduced state rho_B = (1/2)I strictly unchanged.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EN_N09",
+      "category": "invariant",
+      "function": "chsh_expectation_value",
+      "input": {
+        "state_ab": [
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.7071067811865475, "imag": 0.0}
+        ],
+        "angle_a0": 0.0,
+        "angle_a1": 1.5707963267948966,
+        "angle_b0": 0.7853981633974483,
+        "angle_b1": -0.7853981633974483
+      },
+      "expected": {
+        "E_a0_b0": 0.7071067811865475,
+        "E_a0_b1": 0.7071067811865475,
+        "E_a1_b0": 0.7071067811865475,
+        "E_a1_b1": -0.7071067811865475,
+        "S_value": 2.8284271247461903,
+        "exceeds_classical_bound": true
+      },
+      "analytical_reference": "Ideal |Phi+> achieves Tsirelson bound S = 2*sqrt(2) > 2 at angles (0, pi/2, pi/4, -pi/4).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EN_B01",
+      "category": "boundary",
+      "function": "chsh_expectation_value",
+      "input": {
+        "state_ab": [
+          {"real": 1.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0}
+        ],
+        "angle_a0": 0.0,
+        "angle_a1": 1.5707963267948966,
+        "angle_b0": 0.7853981633974483,
+        "angle_b1": -0.7853981633974483
+      },
+      "expected": {
+        "E_a0_b0": 0.7071067811865475,
+        "E_a0_b1": 0.7071067811865475,
+        "E_a1_b0": 0.0,
+        "E_a1_b1": 0.0,
+        "S_value": 1.4142135623730951,
+        "exceeds_classical_bound": false
+      },
+      "analytical_reference": "Separable product state |00> gives S = sqrt(2) <= 2 and satisfies local realism.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EN_I01",
+      "category": "invalid",
+      "function": "bell_state",
+      "input": {"label": "Omega+"},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Only canonical Bell labels Phi+, Phi-, Psi+, Psi- are accepted.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EN_I02",
+      "category": "invalid",
+      "function": "check_pure_separability",
+      "input": {"state_ab": [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}]},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Two-qubit entanglement test requires a 4D composite state vector.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "EN_I03",
+      "category": "invalid",
+      "function": "verify_no_signalling_local_unitary",
+      "input": {
+        "state_ab": [
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.7071067811865475, "imag": 0.0}
+        ],
+        "unitary_a": [
+          [{"real": 1.0, "imag": 0.0}, {"real": 1.0, "imag": 0.0}],
+          [{"real": 0.0, "imag": 0.0}, {"real": 1.0, "imag": 0.0}]
+        ]
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Non-unitary local operator rejected prior to no-signalling check.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    }
+  ]
+}

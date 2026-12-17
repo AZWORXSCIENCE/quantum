@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.2.0",
+  "id": "quantum.fundamentals.quantum-gates",
+  "title": "Quantum Gates",
+  "domain": "quantum",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "quantum.fundamentals.qubits"
+  ],
+  "learning_objectives": [
+    "Define ideal quantum logic gates as unitary linear operators (U^dagger U = U U^dagger = I) that are strictly reversible and preserve state-vector normalization.",
+    "Apply explicit matrix representations of Identity, Pauli-X, Pauli-Y, Pauli-Z, Hadamard, phase gates (S, T, P(phi)), and two-qubit CNOT to educational state vectors.",
+    "Compose sequential gates while reconciling left-to-right quantum circuit diagrams with right-to-left matrix multiplication order.",
+    "Explain the mathematical differences between classical Boolean gates and unitary quantum gates, and clarify why an abstract unitary matrix is not a physical hardware specification."
+  ],
+  "assumptions": [
+    "Closed, noiseless, discrete-time idealized unitary evolution on C^2 (single-qubit) and C^4 (two-qubit) spaces.",
+    "Standard big-endian two-qubit ordering |00>, |01>, |10>, |11> with CNOT controlled on qubit A (left) and targeting qubit B (right).",
+    "No physical hardware control pulses, gate calibration, cryogenic engineering, or fault-tolerant error correction are modeled."
+  ],
+  "equations": [
+    {
+      "latex": "U^{\\dagger} U = U U^{\\dagger} = I, \\qquad \\|U|\\psi\\rangle\\|^2 = \\langle \\psi | U^{\\dagger} U | \\psi \\rangle = \\langle \\psi | \\psi \\rangle",
+      "symbols": [
+        {
+          "symbol": "U",
+          "meaning": "Unitary linear operator representing an ideal quantum gate",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "U^{\\dagger}",
+          "meaning": "Hermitian conjugate (conjugate transpose) of U, equal to U^{-1}",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "I",
+          "meaning": "Identity operator on the Hilbert space",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "|\\psi\\rangle",
+          "meaning": "Normalized input quantum state vector",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "X = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}, \\quad Y = \\begin{pmatrix} 0 & -i \\\\ i & 0 \\end{pmatrix}, \\quad Z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}, \\quad H = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}",
+      "symbols": [
+        {
+          "symbol": "X, Y, Z",
+          "meaning": "Single-qubit Pauli gates (Hermitian and unitary)",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "H",
+          "meaning": "Single-qubit Hadamard gate mapping computational basis states to equal superpositions",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "P(\\phi) = \\begin{pmatrix} 1 & 0 \\\\ 0 & e^{i\\phi} \\end{pmatrix}, \\quad \\mathrm{CNOT}_{A\\to B} = \\begin{pmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 1 \\\\ 0 & 0 & 1 & 0 \\end{pmatrix}",
+      "symbols": [
+        {
+          "symbol": "P(\\phi)",
+          "meaning": "Single-qubit relative phase gate rotating |1> by angle phi (S = P(pi/2), T = P(pi/4))",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\phi",
+          "meaning": "Phase rotation angle",
+          "unit": "rad"
+        },
+        {
+          "symbol": "\\mathrm{CNOT}_{A\\to B}",
+          "meaning": "Two-qubit controlled-NOT gate in big-endian basis |00>, |01>, |10>, |11>",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "|\\psi_{\\text{out}}\\rangle = U_m \\cdots U_2 U_1 |\\psi_{\\text{in}}\\rangle",
+      "symbols": [
+        {
+          "symbol": "U_1, U_2, \\dots, U_m",
+          "meaning": "Sequence of unitary gates applied chronologically from U_1 (left in circuit) to U_m (right in circuit)",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "|\\psi_{\\text{in}}\\rangle, |\\psi_{\\text{out}}\\rangle",
+          "meaning": "Normalized input and output quantum state vectors",
+          "unit": "dimensionless"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "nielsen_chuang_2010",
+    "preskill_ph219",
+    "watrous_ibm_bqi_2025",
+    "barenco_et_al_1995",
+    "shankar_1994",
+    "wootters_zurek_1982"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-generated draft package pending independent human scientific review and formal rights clearance.",
+      "Idealized unitary matrices omit gate infidelity, crosstalk, leakage outside computational subspaces, and pulse-level control physics.",
+      "Computational demonstrations are intentionally limited to one-qubit and two-qubit educational transformations."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "concept_id": "quantum.fundamentals.qubits",
+  "version": "0.1.0",
+  "execution_status": "PROTOTYPE_VERIFIED_PASS (13/13); FINAL_PACKAGED_FILE_EXECUTION_NOT_RUN",
+  "tolerance_policy": {
+    "default_abs_tol": 1e-12,
+    "default_rel_tol": 1e-12,
+    "notes": "IEEE 754 binary64 component-wise math.isclose comparisons."
+  },
+  "cases": [
+    {
+      "id": "QB_N01",
+      "category": "boundary",
+      "function": "bloch_vector",
+      "input": {"state": [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}]},
+      "expected": {"rx": 0.0, "ry": 0.0, "rz": 1.0, "radius": 1.0},
+      "analytical_reference": "|0> maps to North Pole (0, 0, +1) on the Bloch sphere.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QB_N02",
+      "category": "boundary",
+      "function": "bloch_vector",
+      "input": {"state": [{"real": 0.0, "imag": 0.0}, {"real": 1.0, "imag": 0.0}]},
+      "expected": {"rx": 0.0, "ry": 0.0, "rz": -1.0, "radius": 1.0},
+      "analytical_reference": "|1> maps to South Pole (0, 0, -1), antipodal to |0>.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QB_N03",
+      "category": "normal",
+      "function": "bloch_vector",
+      "input": {
+        "state": [
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.7071067811865475, "imag": 0.0}
+        ]
+      },
+      "expected": {"rx": 1.0, "ry": 0.0, "rz": 0.0, "radius": 1.0},
+      "analytical_reference": "|+> maps to (+1, 0, 0).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QB_N04",
+      "category": "complex",
+      "function": "bloch_vector",
+      "input": {
+        "state": [
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.0, "imag": 0.7071067811865475}
+        ]
+      },
+      "expected": {"rx": 0.0, "ry": 1.0, "rz": 0.0, "radius": 1.0},
+      "analytical_reference": "|+i> = (|0>+i|1>)/sqrt(2) yields alpha^*beta = i/2, giving r_y = 2 Im(i/2) = +1.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QB_N05",
+      "category": "invariant",
+      "function": "bloch_vector",
+      "input": {
+        "state": [
+          {"real": 0.0, "imag": 0.7071067811865475},
+          {"real": -0.7071067811865475, "imag": 0.0}
+        ]
+      },
+      "expected": {"rx": 0.0, "ry": 1.0, "rz": 0.0, "radius": 1.0},
+      "analytical_reference": "Global phase i applied to |+i> yields i|+i>; Bloch vector stays strictly invariant at (0, +1, 0).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QB_N06",
+      "category": "normal",
+      "function": "pauli_expectations",
+      "input": {
+        "state": [
+          {"real": 0.8660254037844386, "imag": 0.0},
+          {"real": 0.0, "imag": 0.5}
+        ]
+      },
+      "expected": {"I": 1.0, "X": 0.0, "Y": 0.8660254037844386, "Z": 0.5},
+      "analytical_reference": "For theta=pi/3, phi=pi/2: <I>=1, <X>=0, <Y>=sin(pi/3)=sqrt(3)/2, <Z>=cos(pi/3)=0.5.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QB_N07",
+      "category": "normal",
+      "function": "basis_measurement_probabilities",
+      "input": {
+        "state": [
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.0, "imag": 0.7071067811865475}
+        ],
+        "basis": "Y"
+      },
+      "expected": {"+i": 1.0, "-i": 0.0},
+      "analytical_reference": "|+i> is the +1 eigenstate of Pauli-Y, giving P(+i)=1 and P(-i)=0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QB_N08",
+      "category": "normal",
+      "function": "tensor_product_states",
+      "input": {
+        "state_a": [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}],
+        "state_b": [
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": -0.7071067811865475, "imag": 0.0}
+        ]
+      },
+      "expected": [
+        {"real": 0.7071067811865475, "imag": 0.0},
+        {"real": -0.7071067811865475, "imag": 0.0},
+        {"real": 0.0, "imag": 0.0},
+        {"real": 0.0, "imag": 0.0}
+      ],
+      "analytical_reference": "|0> (x) |-> = (|00> - |01>)/sqrt(2) under big-endian ordering [00, 01, 10, 11].",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QB_B01",
+      "category": "degenerate",
+      "function": "bloch_angles_from_state",
+      "input": {"state": [{"real": 0.0, "imag": 0.0}, {"real": 0.0, "imag": 1.0}]},
+      "expected": {"theta": 3.141592653589793, "phi": 0.0},
+      "analytical_reference": "At South Pole i|1>, theta = pi and degenerate azimuth phi is conventionally returned as 0.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QB_B02",
+      "category": "normal",
+      "function": "two_qubit_probabilities",
+      "input": {
+        "state_ab": [
+          {"real": 0.5, "imag": 0.0},
+          {"real": 0.5, "imag": 0.0},
+          {"real": 0.5, "imag": 0.0},
+          {"real": -0.5, "imag": 0.0}
+        ]
+      },
+      "expected": {"00": 0.25, "01": 0.25, "10": 0.25, "11": 0.25},
+      "analytical_reference": "Normalized 4D state with |c_k|=0.5 yields uniform distribution 0.25 across 00, 01, 10, 11.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QB_I01",
+      "category": "invalid",
+      "function": "qubit_from_bloch_angles",
+      "input": {"theta": -0.1, "phi": 0.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Polar angle theta must lie in [0, pi].",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QB_I02",
+      "category": "invalid",
+      "function": "basis_measurement_probabilities",
+      "input": {
+        "state": [{"real": 1.0, "imag": 0.0}, {"real": 0.0, "imag": 0.0}],
+        "basis": "W"
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Only Pauli bases Z, X, and Y are supported.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QB_I03",
+      "category": "invalid",
+      "function": "bloch_vector",
+      "input": {"state": [{"real": 1.0, "imag": 0.0}, {"real": 1.0, "imag": 0.0}]},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Unnormalized vector rejected prior to Bloch coordinate calculation.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "concept_id": "quantum.fundamentals.quantum-states",
+  "version": "0.1.0",
+  "execution_status": "PROTOTYPE_VERIFIED_PASS (14/14); FINAL_PACKAGED_FILE_EXECUTION_NOT_RUN",
+  "tolerance_policy": {
+    "default_abs_tol": 1e-12,
+    "default_rel_tol": 1e-12,
+    "notes": "IEEE 754 binary64 component-wise math.isclose comparisons on real and imaginary parts."
+  },
+  "cases": [
+    {
+      "id": "QS_N01",
+      "category": "normal",
+      "function": "state_norm",
+      "input": {
+        "state": [
+          {"real": 1.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0}
+        ]
+      },
+      "expected": 1.0,
+      "analytical_reference": "Computational basis ket |0> = (1, 0)^T satisfies ||0|| = sqrt(1^2 + 0^2) = 1.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QS_N02",
+      "category": "complex",
+      "function": "normalize_state",
+      "input": {
+        "state": [
+          {"real": 3.0, "imag": 0.0},
+          {"real": 0.0, "imag": 4.0}
+        ]
+      },
+      "expected": [
+        {"real": 0.6, "imag": 0.0},
+        {"real": 0.0, "imag": 0.8}
+      ],
+      "analytical_reference": "||(3, 4i)^T|| = sqrt(9 + 16) = 5; dividing yields (3/5, 4i/5)^T = (0.6, 0.8i)^T.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QS_N03",
+      "category": "complex",
+      "function": "inner_product",
+      "input": {
+        "bra_state": [
+          {"real": 0.0, "imag": 1.0},
+          {"real": 1.0, "imag": 0.0}
+        ],
+        "ket_state": [
+          {"real": 1.0, "imag": 0.0},
+          {"real": 0.0, "imag": 1.0}
+        ]
+      },
+      "expected": {"real": 0.0, "imag": 0.0},
+      "analytical_reference": "<phi|psi> = (i)^*(1) + (1)^*(i) = -i + i = 0; verifies bra complex conjugation.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QS_N04",
+      "category": "invariant",
+      "function": "are_orthogonal",
+      "input": {
+        "state_a": [
+          {"real": 1.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0}
+        ],
+        "state_b": [
+          {"real": 0.0, "imag": 0.0},
+          {"real": 1.0, "imag": 0.0}
+        ]
+      },
+      "expected": true,
+      "analytical_reference": "Computational basis states satisfy <0|1> = 1*0 + 0*1 = 0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QS_N05",
+      "category": "complex",
+      "function": "inner_product",
+      "input": {
+        "bra_state": [
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.0, "imag": 0.7071067811865475}
+        ],
+        "ket_state": [
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.7071067811865475, "imag": 0.0}
+        ]
+      },
+      "expected": {"real": 0.5, "imag": -0.5},
+      "analytical_reference": "<+i|+> = (1/sqrt(2))*(1/sqrt(2)) + (-i/sqrt(2))*(1/sqrt(2)) = (1 - i)/2.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QS_N06",
+      "category": "invariant",
+      "function": "basis_probabilities",
+      "input": {
+        "state": [
+          {"real": 0.6, "imag": 0.0},
+          {"real": 0.0, "imag": 0.8}
+        ]
+      },
+      "expected": [0.36, 0.64],
+      "analytical_reference": "|3/5|^2 = 9/25 = 0.36 and |4i/5|^2 = 16/25 = 0.64; probabilities sum to 1.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QS_N07",
+      "category": "invariant",
+      "function": "equivalent_up_to_global_phase",
+      "input": {
+        "state_a": [
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.7071067811865475, "imag": 0.0}
+        ],
+        "state_b": [
+          {"real": 0.0, "imag": 0.7071067811865475},
+          {"real": 0.0, "imag": 0.7071067811865475}
+        ]
+      },
+      "expected": true,
+      "analytical_reference": "i|+> = exp(i*pi/2)|+> differs only by global phase; |<+|i|+>| = 1.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QS_N08",
+      "category": "complex",
+      "function": "relative_phase_single_qubit",
+      "input": {
+        "state": [
+          {"real": 0.7071067811865475, "imag": 0.0},
+          {"real": 0.0, "imag": -0.7071067811865475}
+        ]
+      },
+      "expected": -1.5707963267948966,
+      "analytical_reference": "For |-i> = (|0> - i|1>)/sqrt(2), arg(beta) - arg(alpha) = -pi/2.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QS_B01",
+      "category": "boundary",
+      "function": "basis_probabilities",
+      "input": {
+        "state": [
+          {"real": 0.5, "imag": 0.0},
+          {"real": -0.5, "imag": 0.0},
+          {"real": 0.0, "imag": 0.5},
+          {"real": 0.0, "imag": -0.5}
+        ]
+      },
+      "expected": [0.25, 0.25, 0.25, 0.25],
+      "analytical_reference": "4D state with |c_k| = 1/2 across all four components yields uniform probability 0.25.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QS_S01",
+      "category": "numerical_stability",
+      "function": "normalize_state",
+      "input": {
+        "state": [
+          {"real": 1e-200, "imag": 0.0},
+          {"real": 0.0, "imag": 1e-200}
+        ]
+      },
+      "expected": [
+        {"real": 0.7071067811865475, "imag": 0.0},
+        {"real": 0.0, "imag": 0.7071067811865475}
+      ],
+      "analytical_reference": "math.hypot prevents binary64 underflow of (1e-200)^2 and recovers (1/sqrt(2), i/sqrt(2))^T.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QS_I01",
+      "category": "invalid",
+      "function": "normalize_state",
+      "input": {
+        "state": [
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0}
+        ]
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "The zero vector has norm 0 and cannot represent a physical quantum state.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QS_I02",
+      "category": "invalid",
+      "function": "basis_probabilities",
+      "input": {
+        "state": [
+          {"real": 1.0, "imag": 0.0},
+          {"real": 1.0, "imag": 0.0}
+        ]
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Unnormalized vector (1, 1)^T has squared norm 2 != 1.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QS_I03",
+      "category": "invalid",
+      "function": "relative_phase_single_qubit",
+      "input": {
+        "state": [
+          {"real": 1.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0}
+        ]
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "For |0>, beta = 0 so the relative phase is mathematically undefined.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "QS_I04",
+      "category": "invalid",
+      "function": "state_norm",
+      "input": {
+        "state": [
+          {"real": 1.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0},
+          {"real": 0.0, "imag": 0.0}
+        ]
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Educational scope is restricted to 2D and 4D state vectors; 3D input rejected.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    }
+  ]
+}

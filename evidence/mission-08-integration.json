@@ -1,0 +1,117 @@
+{
+  "mission": "08",
+  "repository": "quantum",
+  "provenance": {
+    "input": "Founder-supplied Gemini research handoff; ChatGPT engineering integration only",
+    "archive": "AZWORXSCIENCE-Quantum-Mission08.zip",
+    "archive_sha256": "b91610dd425a9af1820ea01f2818e1e2721e4bfa4d8c3744538feefb40736a14",
+    "source_rights_review": "pending",
+    "scientific_human_review": "pending"
+  },
+  "validation_level": "L0",
+  "license": "NOASSERTION",
+  "core_revision": "538f9dc36969837593076d0c4921b22f181a10e8",
+  "schema_version": "1.2.0",
+  "inventory": {
+    "quantum-states": {
+      "id": "quantum.fundamentals.quantum-states",
+      "prerequisites": [
+        "chemistry.fundamentals.atomic-structure",
+        "math.probability.discrete-intro"
+      ]
+    },
+    "superposition": {
+      "id": "quantum.fundamentals.superposition",
+      "prerequisites": [
+        "quantum.fundamentals.quantum-states",
+        "math.geometry.vectors-2d"
+      ]
+    },
+    "measurement": {
+      "id": "quantum.fundamentals.measurement",
+      "prerequisites": [
+        "quantum.fundamentals.superposition",
+        "math.probability.discrete-intro"
+      ]
+    },
+    "qubits": {
+      "id": "quantum.fundamentals.qubits",
+      "prerequisites": [
+        "quantum.fundamentals.measurement"
+      ]
+    },
+    "quantum-gates": {
+      "id": "quantum.fundamentals.quantum-gates",
+      "prerequisites": [
+        "quantum.fundamentals.qubits"
+      ]
+    },
+    "entanglement": {
+      "id": "quantum.fundamentals.entanglement",
+      "prerequisites": [
+        "quantum.fundamentals.qubits",
+        "quantum.fundamentals.measurement"
+      ]
+    }
+  },
+  "handoff_sha256": {
+    "CONCEPT_DEPENDENCIES.json": "33b6ef9328cdc8c26c3c42aa76af9acc13da0a947ebea1b8e6d6d174217fb970",
+    "MANIFEST.json": "a67a1f63a59a60b2f94dd921dd75859e56c6f22d38b7173a6c0d40b06a626d62",
+    "REFERENCES.bib": "67c53badf20d3b2651fecd68814435e01cf98d2b8180b1778cc20a27b5a35dd8",
+    "RESEARCH_SUMMARY.md": "40a552824520f7e32785fbfc6499ef2cd9265690fc96ea7d6ebe8bcbb8dc28ae",
+    "SOURCE_REGISTRY.json": "e8b5a6a2deb117dc1e5d45e1db91dc528339fffa57c5bb9d67b53feb71dea756",
+    "concepts/entanglement/concept.json": "b6c2265f795f5de3784a6bc38480af348af7f77d5b4801a6275d3eb25f16104c",
+    "concepts/entanglement/derivation.md": "50a4fc53cdd360a073d467de574eda5de2a33992eda696fc5f985f12942d079f",
+    "concepts/entanglement/evidence.md": "5a8a692128f902d53888b7e602505859b27eb965f4fbb00933596392bb8ca4f7",
+    "concepts/entanglement/examples.py": "b6a703318e6a12a836022531a276e26c72f4d7381358c2afb78c6ecba6c4c1af",
+    "concepts/entanglement/learn.id.md": "d7c9594e94e8fdf7244e35002f5dd2d8e6dc57dca1e6a8dc0cd6815c0494aed1",
+    "concepts/entanglement/references.bib": "26d552302e25548a8951b38a06a4ad1a4f767225b6ad9eb05fb66f973bc049f0",
+    "concepts/entanglement/test_cases.json": "fb61d9c4bc3e591de557e7d9533a252db21004b769c53bc21a5190a4b8267c7a",
+    "concepts/entanglement/theory.md": "a56a35fb652bc52803c0ae3163af001c37b6d51fe4d3267671d7d3d7a4c3768d",
+    "concepts/measurement/concept.json": "6a6300c1ea0fbd1a53054f4fba0eb585d2ee14c59fbb5f0d5837ebcf9e17f329",
+    "concepts/measurement/derivation.md": "24b92ddceb1b4127d090409615b11ab5390e6a4c2e717b8831935be00d5e313b",
+    "concepts/measurement/evidence.md": "a8e97a7ade7e8bb7f9c2a150510f168c74652c542c0682629c95c24fb94db558",
+    "concepts/measurement/examples.py": "b126215a806639a503b17381acb3aafcf6bbfd19aa9dd83fc98a61f43c4c16f4",
+    "concepts/measurement/learn.id.md": "7a26baca080edb523eeaf4e833f10fb78d95fbdd0dc50b7f0e861040ec3f67c7",
+    "concepts/measurement/references.bib": "144550a7971c7a0fd1a8ef321958af5e40bb6e2835773cfe87769ba94eb9cbae",
+    "concepts/measurement/test_cases.json": "06d9786d56cae46335ecd88ac7aad41941735833f3bb57237e1371234a5c6420",
+    "concepts/measurement/theory.md": "cd7bcaafae88605826af414a5c3a9c67a9aeec343a5ee7ba33a646c407ebbb35",
+    "concepts/quantum-gates/concept.json": "a7955af36c5d7880df74439f7258f148fd07f97587ca65cd7916d0eda63329cd",
+    "concepts/quantum-gates/derivation.md": "3130686098ba1bde91e476ef5882210813443898d1c60792d93b226f8a97a2b0",
+    "concepts/quantum-gates/evidence.md": "43c2b995dfe54efc98904275bcacd5311c2bd034beb4caa4ce3c1b9b950ba7f2",
+    "concepts/quantum-gates/examples.py": "64ab1a140f57fcae765284a5ee10aff8503de1a260c426a227e5aaa561d6d856",
+    "concepts/quantum-gates/learn.id.md": "5e0c5f111f5f0623d904adb9d81374906499338fe8cde0c436dc3011fa0b4190",
+    "concepts/quantum-gates/references.bib": "b81c11d9ae7bd739a6612a71a0775360b85a2924ada090db3dde8d2a4d2392f6",
+    "concepts/quantum-gates/test_cases.json": "2b0c94380e8e9bf922ba8fb3136037fcf9b8429e5b35d8b6e7045e4f13822bf7",
+    "concepts/quantum-gates/theory.md": "82980c3c1a237f007f0fa96b1f863ba8fde79bd68aa20e3c9cdf481399ef25b8",
+    "concepts/quantum-states/concept.json": "6e4bc4bd82b53222bd44a3b9a12a9c01ecc6ac384d08cc6be570407c7c28a84b",
+    "concepts/quantum-states/derivation.md": "e34a86f13afecddc5fe6bffbe07b959e959d18c178f80ab5b62d04ddd3c277ab",
+    "concepts/quantum-states/evidence.md": "5ee54020bf14f93074d8b3a785df2c494ad98fc10cf858f70fb91e1bc530c095",
+    "concepts/quantum-states/examples.py": "ab3cffc99e82b4158cc00f7f98240d4ea541989bb6f346b452cc43f604b63dd1",
+    "concepts/quantum-states/learn.id.md": "5896abcb72c77be00e35d3789bef00a77b2d00e98a2e496081fee52ce3f9b890",
+    "concepts/quantum-states/references.bib": "1506528f9c032609123080ba59004c28b925f4d5935a892a5712ecc934b3e6af",
+    "concepts/quantum-states/test_cases.json": "d9bc505dfa21f95658a3c31fa5a93c194c85a9258a730af5e963663ce40aa238",
+    "concepts/quantum-states/theory.md": "ae273b2bb4da272a43808390d45efa72d4c3985ad6bd2a60a4f49bd5261379b6",
+    "concepts/qubits/concept.json": "5c842deebbe3082affce634b7c17df612e431398a234eace66e2420d63d1c9bd",
+    "concepts/qubits/derivation.md": "3a98ccfcc83525bde61e7798dc6cef187f81bb211e8e99ee8a61c55b8f975e53",
+    "concepts/qubits/evidence.md": "7c4b62d1270a4d63e7323c206a243eecfa71d91c94a6c3f58ca4c3dfbbbacac3",
+    "concepts/qubits/examples.py": "12b6f7ca7948e7247fbb49c831db4b29dccc726117030e5d2da5f7bd0e775154",
+    "concepts/qubits/learn.id.md": "30c2c591e1c57491f9942a7b523a432bac8dff4a995b5bbbcadb3a5af69928c7",
+    "concepts/qubits/references.bib": "ea8949172fbc773ce4fbdf58e494fe12c8c95766e547a6d7ffaea2e5fbdc844f",
+    "concepts/qubits/test_cases.json": "65dfb3e7fd917aacae524e650395b8c6b8041d655fd2ee7f9e67ad105f60a093",
+    "concepts/qubits/theory.md": "d66a3032f0b2b7affcf76bd645e2b17b8ed123d54569311c6f8e97004bdefaf0",
+    "concepts/superposition/concept.json": "504f16f6c57659bb61d5d8823814565409259b33eca669480d9b3d221f350539",
+    "concepts/superposition/derivation.md": "1b7ee2faacbf662990148a3e27b00a770d269327c21e28b14ae2f0b3c01a7f18",
+    "concepts/superposition/evidence.md": "f7a498878bcfc72f773c27092f3a241b08b07fe8ceaa731921046223e3e18b94",
+    "concepts/superposition/examples.py": "daf28606f784ccee32afeba6b2072e124f5a651ae9c64b7ac89357944219cca3",
+    "concepts/superposition/learn.id.md": "7f1e192a2e2e31053ed42cdc117d7778711ae80d6d54f68f037c89155efc646d",
+    "concepts/superposition/references.bib": "8360cb4c6d22545b8dadb188571f91dcff17bd7b83fe55a815d8faa84b85b8e5",
+    "concepts/superposition/test_cases.json": "7699718110096251a82b52c64e627379261c392038ee63f9e58101d362b99c44",
+    "concepts/superposition/theory.md": "1ed10da6dc33a790ba7be309377d71345e8cc55f47558143a11f75bff89a836b"
+  },
+  "expected_test_cases": 78,
+  "local_environment": {
+    "python": "3.12.16"
+  },
+  "verified_scope": "ZIP integrity, UTF-8, strict JSON, official Core validator, manifest case execution, bibliography key parity, canonical ID and prerequisite matches. Not validation of external publications or scientific truth. Original Gemini handoff files preserved. CI separately records actual rerun outcomes."
+}
